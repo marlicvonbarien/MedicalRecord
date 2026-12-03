@@ -1,0 +1,34 @@
+import os
+import json
+from datetime import datetime
+
+from config import VITALS_PATH
+
+def saveVitals(vitals: dict) -> None:
+    new_vitals = {}
+    tmp_vitals = {}
+    try:
+        if os.path.isdir(VITALS_PATH):
+            return f'Error: Cannot write to "{file_path}" as it is a directory'
+        folder_path = os.path.dirname(VITALS_PATH)
+        os.makedirs(folder_path, exist_ok=True)
+        date_time = datetime.now()
+        date = date_time.strftime("%Y-%m-%d %H:%M:%S")
+        if os.path.exists(VITALS_PATH):
+            try: 
+                with open(VITALS_PATH, "r", encoding="utf-8") as file:
+                    new_vitals = json.load(file)
+            except Exception as e:
+                return f'Unable to open "{VITALS_PATH}" "{e}"'
+            tmp_vitals[date] = vitals
+            new_vitals.update(tmp_vitals)
+            with open(VITALS_PATH, "w") as f:
+                f.write(json.dumps(new_vitals, indent=4))
+            return f'Successfully wrote vitals to "{VITALS_PATH}"'
+        else:
+            tmp_vitals[date] = vitals
+            with open(VITALS_PATH, "w") as f:
+                f.write(json.dumps(tmp_vitals, indent=4))
+            return f'Successfully updated vitals "{VITALS_PATH}"'
+    except Exception as e:
+        return f"Unable to write to file {e}"
