@@ -1,7 +1,8 @@
-import curses
 from curses import wrapper
 from curses.textpad import Textbox, rectangle
+from recallVitals import recallVitals
 from saveVitals import saveVitals
+import curses
 
 def getVitals():
     vitals = {}
@@ -44,30 +45,53 @@ def getVitals():
     win.refresh()
     return vitals
 
+def welcome(stdscr):
+    stdscr.clear()
+    rectangle(stdscr,0,0,curses.LINES-2,curses.COLS-2)
+    stdscr.move(int(curses.LINES / 2), int((curses.COLS / 2) - 3))
+    stdscr.addstr("Welcome")
+    stdscr.move(int((curses.LINES / 2) + 1), int((curses.COLS / 2) - 8))
+    stdscr.addstr("V - Enter Vitals")
+    stdscr.move(int((curses.LINES / 2) + 2), int((curses.COLS / 2) - 8))
+    stdscr.addstr("R - Recall Vitals")
+    stdscr.move(int((curses.LINES / 2) + 3), int((curses.COLS / 2) - 4))
+    stdscr.addstr("Q - Quit")
+    stdscr.refresh()
+
 def main(stdscr):
     stdscr.clear()
     vitals = {}
 
     while True:
-        stdscr.move(int(curses.LINES / 2), int((curses.COLS / 2) - 3))
-        stdscr.addstr("Welcome")
-        stdscr.move(int((curses.LINES / 2) + 1), int((curses.COLS / 2) - 8))
-        stdscr.addstr("V - Enter Vitals")
-        stdscr.move(int((curses.LINES / 2) + 2), int((curses.COLS / 2) - 4))
-        stdscr.addstr("Q - Quit")
-        stdscr.refresh()
+        welcome(stdscr)
         choice = stdscr.getkey()
         if choice == 'q':
             break
         if choice == 'v':
             vitals = getVitals()
-            stdscr.move(int((curses.LINES / 2) + 3), int((curses.COLS / 2) - 8))
+            stdscr.clear()
+            stdscr.move(int((curses.LINES / 2)), int((curses.COLS / 2) - 8))
             stdscr.addstr("S - Save Vitals")
+            stdscr.move(int((curses.LINES / 2) + 1), int((curses.COLS / 2) - 8))
+            stdscr.addstr("Press any key to return")
             stdscr.refresh()
             choice = stdscr.getkey()
             if choice == 's':
                 saveVitals(vitals)
             else:
                 stdscr.clear()
+        if choice == 'r':
+            vitals = recallVitals()
+            stdscr.clear()
+            stdscr.move(0,0)
+            for date,vital in vitals.items():
+                tmp_date = f"Date: {date}\n"
+                stdscr.addstr(tmp_date)
+                for key, value in vital.items():
+                    tmp_string = f"\t{key}: {value}\n"
+                    stdscr.addstr(tmp_string)
+            stdscr.addstr("Vitals Successfully Recalled")
+            stdscr.refresh
+            stdscr.getkey()
 
 wrapper(main)
