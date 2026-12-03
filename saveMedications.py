@@ -1,0 +1,34 @@
+import os
+import json
+from datetime import datetime
+
+from config import MEDICATION_PATH
+
+def saveMedications(medications: dict) -> None:
+    new_medication = {}
+    tmp_medication = {}
+    try:
+        if os.path.isdir(MEDICATION_PATH):
+            return f'Error: Cannot write to "{file_path}" as it is a directory'
+        folder_path = os.path.dirname(VITALS_PATH)
+        os.makedirs(folder_path, exist_ok=True)
+        date_time = datetime.now()
+        date = date_time.strftime("%Y-%m-%d %H:%M:%S")
+        if os.path.exists(MEDICATION_PATH): 
+            try: 
+                with open(MEDICATION_PATH, "r", encoding="utf-8") as file:
+                    new_medication = json.load(file)
+            except Exception as e:
+                return f'Unable to open "{VITALS_PATH}" "{e}"'
+            tmp_medication[date] = medications
+            new_medication.update(tmp_medication)
+            with open(MEDICATION_PATH, "w") as f:
+                f.write(json.dumps(new_medication, indent=4))
+            return f'Successfully wrote medications to "{MEDICATION_PATH}"' 
+        else:
+            tmp_medication[date] = medication
+            with open(MEDICATION_PATH, "w") as f:
+                f.write(json.dumps(tmp_medication, indent=4))
+            return f'Successfully updated medications "{MEDICATION_PATH}"'
+    except Exception as e:
+        return f"Unable to write to file {e}"

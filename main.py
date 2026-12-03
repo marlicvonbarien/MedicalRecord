@@ -1,7 +1,10 @@
 from curses import wrapper
 from curses.textpad import Textbox, rectangle
+from medications import getMedications
 from recallVitals import recallVitals
+from saveMedications import saveMedications
 from saveVitals import saveVitals
+from recallMedications import recallMedications
 import curses
 
 def getVitals():
@@ -43,6 +46,7 @@ def getVitals():
     curses.noecho()
     win.erase()
     win.refresh()
+    del win
     return vitals
 
 def welcome(stdscr):
@@ -82,6 +86,34 @@ def main(stdscr):
                 saveVitals(vitals)
             else:
                 stdscr.clear()
+        if choice == 'm':
+            medications = {}
+            while True:
+                medications.update(getMedications(medications))
+                stdscr.clear()
+                stdscr.move(0,0)
+                for meds,medication in medications.items():
+                    tmp_medication = f"Medication: {meds}\n"
+                    stdscr.addstr(tmp_medication)
+                    for key, value in medication.items():
+                        tmp_string = f"\t{key}: {value}\n"
+                        stdscr.addstr(tmp_string)
+                stdscr.move(int((curses.LINES / 2)-1), int((curses.COLS / 2) - 8))
+                stdscr.addstr("M - Add Medications")
+                stdscr.move(int((curses.LINES / 2)), int((curses.COLS / 2) - 8))
+                stdscr.addstr("S - Save Medications")
+                stdscr.move(int((curses.LINES / 2) + 1), int((curses.COLS / 2) - 8))
+                stdscr.addstr("Press 'Q' to return")
+                stdscr.refresh()
+                choice = stdscr.getkey()
+                if choice == 's':
+                    saveMedications(medications)
+                    choice = stdscr.getkey()
+                elif choice == 'q':
+                    stdscr.clear()
+                    break
+                else:
+                    stdscr.clear()
         if choice == 'r':
             vitals = recallVitals()
             stdscr.clear()
