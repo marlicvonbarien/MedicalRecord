@@ -54,7 +54,9 @@ def welcome(stdscr):
     stdscr.addstr("V - Enter Vitals")
     stdscr.move(int((curses.LINES / 2) + 2), int((curses.COLS / 2) - 8))
     stdscr.addstr("R - Recall Vitals")
-    stdscr.move(int((curses.LINES / 2) + 3), int((curses.COLS / 2) - 4))
+    stdscr.move(int((curses.LINES / 2) + 3), int((curses.COLS / 2) - 8))
+    stdscr.addstr("M - Medications")
+    stdscr.move(int((curses.LINES / 2) + 4), int((curses.COLS / 2) - 4))
     stdscr.addstr("Q - Quit")
     stdscr.refresh()
 
