@@ -52,17 +52,17 @@ def getVitals():
 def welcome(stdscr):
     stdscr.clear()
     rectangle(stdscr,0,0,curses.LINES-2,curses.COLS-2)
-    stdscr.move(int(curses.LINES / 2), int((curses.COLS / 2) - 3))
+    stdscr.move(int((curses.LINES / 2) - 3), int((curses.COLS / 2) - 3))
     stdscr.addstr("Welcome")
-    stdscr.move(int((curses.LINES / 2) + 1), int((curses.COLS / 2) - 8))
+    stdscr.move(int((curses.LINES / 2) - 2), int((curses.COLS / 2) - 8))
     stdscr.addstr("V - Enter Vitals")
-    stdscr.move(int((curses.LINES / 2) + 2), int((curses.COLS / 2) - 8))
+    stdscr.move(int((curses.LINES / 2) - 1), int((curses.COLS / 2) - 8))
     stdscr.addstr("R - Recall Vitals")
-    stdscr.move(int((curses.LINES / 2) + 3), int((curses.COLS / 2) - 8))
+    stdscr.move(int((curses.LINES / 2) + 0), int((curses.COLS / 2) - 8))
     stdscr.addstr("M - Medications")
-    stdscr.move(int((curses.LINES / 2) + 4), int((curses.COLS / 2) - 8))
+    stdscr.move(int((curses.LINES / 2) + 1), int((curses.COLS / 2) - 8))
     stdscr.addstr("E - Show Medication List")
-    stdscr.move(int((curses.LINES / 2) + 5), int((curses.COLS / 2) - 4))
+    stdscr.move(int((curses.LINES / 2) + 2), int((curses.COLS / 2) - 4))
     stdscr.addstr("Q - Quit")
     stdscr.refresh()
 
@@ -124,7 +124,13 @@ def main(stdscr):
             vitals = dict(sorted(recallVitals().items(), reverse=True))
             stdscr.clear()
             stdscr.move(0,0)
-            for date,vital in vitals.items():
+            if len(vitals) > 7:
+                tmp_vitals = vitals[0]
+                for i in range(1, 7):
+                    tmp_vitals[i] = vitals[i]
+            else:
+                tmp_vitals = vitals
+            for date,vital in tmp_vitals.items():
                 tmp_date = f"Date: {date}\n"
                 stdscr.addstr(tmp_date)
                 for key, value in vital.items():
@@ -134,9 +140,14 @@ def main(stdscr):
             stdscr.getkey()
         if choice == 'e':
             medications = dict(sorted(recallMedications().items(), reverse=True))
+            if len(medications) > 2:
+                tmp_dict = medications[0]
+                tmp_dict.append(medications[1])
+            else:
+                tmp_dict = medications
             stdscr.clear()
             stdscr.move(0,0)
-            for date,medication in medications.items():
+            for date,medication in tmp_dict.items():
                 tmp_date = f"Date: {date}:\n"
                 stdscr.addstr(tmp_date)
                 for key, value in medication.items():

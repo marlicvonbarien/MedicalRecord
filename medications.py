@@ -4,10 +4,10 @@ from curses.textpad import Textbox, rectangle
 #############################################################
 #
 # TODO:
-#   -Get list of medications
-#   -Save medications
-#   -Store medications
-#
+#   -Get list of medications - done
+#   -Save medications - done
+#   -Store medications - done
+# 
 #############################################################
 def medications(screen):  
     pass

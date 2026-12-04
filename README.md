@@ -7,6 +7,8 @@ This is not secure at this time. There is ***ZERO*** safety guides and encryptio
 - Add a way to update a retrieved vital/medication
 - Add multiple patient functionality
 - Create a note system
+- Simplify menu set up.
+- Seperate the Menu for cleaner usage
 ## Potential
 - Add guard rails for entered information
 - Add warnings for vitals that are out of "normal."
