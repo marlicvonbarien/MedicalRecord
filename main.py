@@ -1,10 +1,12 @@
+from createNote import createNotes
 from curses import wrapper
 from curses.textpad import Textbox, rectangle
 from medications import getMedications
+from recallMedications import recallMedications
 from recallVitals import recallVitals
 from saveMedications import saveMedications
 from saveVitals import saveVitals
-from recallMedications import recallMedications
+
 import curses
 
 def getVitals():
@@ -62,7 +64,9 @@ def welcome(stdscr):
     stdscr.addstr("M - Medications")
     stdscr.move(int((curses.LINES / 2) + 1), int((curses.COLS / 2) - 8))
     stdscr.addstr("E - Show Medication List")
-    stdscr.move(int((curses.LINES / 2) + 2), int((curses.COLS / 2) - 4))
+    stdscr.move(int((curses.LINES / 2) + 2), int((curses.COLS / 2) - 7))
+    stdscr.addstr("N - Show Notes")
+    stdscr.move(int((curses.LINES / 2) + 3), int((curses.COLS / 2) - 4))
     stdscr.addstr("Q - Quit")
     stdscr.refresh()
 
@@ -120,6 +124,8 @@ def main(stdscr):
                     break
                 else:
                     stdscr.clear()
+        if choice == 'n':
+            createNote()
         if choice == 'r':
             vitals = dict(sorted(recallVitals().items(), reverse=True))
             stdscr.clear()
