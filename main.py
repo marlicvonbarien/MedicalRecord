@@ -60,7 +60,9 @@ def welcome(stdscr):
     stdscr.addstr("R - Recall Vitals")
     stdscr.move(int((curses.LINES / 2) + 3), int((curses.COLS / 2) - 8))
     stdscr.addstr("M - Medications")
-    stdscr.move(int((curses.LINES / 2) + 4), int((curses.COLS / 2) - 4))
+    stdscr.move(int((curses.LINES / 2) + 4), int((curses.COLS / 2) - 8))
+    stdscr.addstr("E - Show Medication List")
+    stdscr.move(int((curses.LINES / 2) + 5), int((curses.COLS / 2) - 4))
     stdscr.addstr("Q - Quit")
     stdscr.refresh()
 
@@ -107,15 +109,19 @@ def main(stdscr):
                 stdscr.refresh()
                 choice = stdscr.getkey()
                 if choice == 's':
-                    saveMedications(medications)
-                    choice = stdscr.getkey()
+                    message = saveMedications(medications)
+                    stdscr.move(0,0)
+                    stdscr.addstr(message)
+                    stdscr.refresh()
+                    stdscr.getkey()
+                    break
                 elif choice == 'q':
                     stdscr.clear()
                     break
                 else:
                     stdscr.clear()
         if choice == 'r':
-            vitals = recallVitals()
+            vitals = dict(sorted(recallVitals().items(), reverse=True))
             stdscr.clear()
             stdscr.move(0,0)
             for date,vital in vitals.items():
@@ -124,7 +130,21 @@ def main(stdscr):
                 for key, value in vital.items():
                     tmp_string = f"\t{key}: {value}\n"
                     stdscr.addstr(tmp_string)
-            stdscr.addstr("Vitals Successfully Recalled")
+            stdscr.refresh
+            stdscr.getkey()
+        if choice == 'e':
+            medications = dict(sorted(recallMedications().items(), reverse=True))
+            stdscr.clear()
+            stdscr.move(0,0)
+            for date,medication in medications.items():
+                tmp_date = f"Date: {date}:\n"
+                stdscr.addstr(tmp_date)
+                for key, value in medication.items():
+                    tmp_string = f"\t{key}:\n"
+                    stdscr.addstr(tmp_string)
+                    for item, result in value.items():
+                        tmp2_string = f"\t\t{item}: {result}\n"
+                        stdscr.addstr(tmp2_string)
             stdscr.refresh
             stdscr.getkey()
 
