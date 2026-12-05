@@ -1,4 +1,4 @@
-from createNote import createNotes
+from createNote import createNote
 from curses import wrapper
 from curses.textpad import Textbox, rectangle
 from medications import getMedications
@@ -99,8 +99,8 @@ def main(stdscr):
                 stdscr.clear()
                 stdscr.move(0,0)
                 for meds,medication in medications.items():
-                    tmp_medication = f"Medication: {meds}\n"
-                    stdscr.addstr(tmp_medication)
+                    tmp_name = f"Medication: {meds}\n"
+                    stdscr.addstr(tmp_name)
                     for key, value in medication.items():
                         tmp_string = f"\t{key}: {value}\n"
                         stdscr.addstr(tmp_string)
@@ -125,7 +125,15 @@ def main(stdscr):
                 else:
                     stdscr.clear()
         if choice == 'n':
-            createNote()
+            note = createNote()
+            stdscr.clear()
+            stdscr.addstr(1,1,f"{note['name']}: \n")
+            for notes,index in note['entry'].items():
+                stdscr.addstr(f"\tDate: {notes}\n")
+                for key,value in index.items():
+                    tmp2_string = f"\t\tNote: {value}\n"
+                    stdscr.addstr(tmp2_string)
+            stdscr.getkey()
         if choice == 'r':
             vitals = dict(sorted(recallVitals().items(), reverse=True))
             stdscr.clear()
