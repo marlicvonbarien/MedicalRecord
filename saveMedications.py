@@ -19,6 +19,9 @@ def saveMedications(medications: dict) -> None:
                     new_medication = json.load(file)
             except Exception as e:
                 return f'Unable to open "{MEDICATION_PATH}" "{e}"'
+            date_list = new_medication.keys()
+            for i in date_list:
+                medications.update(new_medication[i])
             tmp_medication[date] = medications
             new_medication.update(tmp_medication)
             with open(MEDICATION_PATH, "w") as f:

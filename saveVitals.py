@@ -1,8 +1,8 @@
-import os
 import json
-from datetime import datetime
+import os
 
 from config import VITALS_PATH
+from datetime import datetime
 
 def saveVitals(vitals: dict) -> None:
     new_vitals = {}
