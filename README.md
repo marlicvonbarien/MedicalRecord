@@ -15,12 +15,11 @@ This is not secure at this time. There is ***ZERO*** safety guides and encryptio
 - Add warnings for vitals that are out of "normal."
 - Add login information (probably linked with database functionality).
 ## Installation
-At this point in time there is no script set up to implement and install the required MariaDB. Once that is installed update the required fields in .env inside the parent directory for the database.
-As the program is currently written everything is saved as JSON in the documents directory. Inside the .env file make sure you update a location for MEDICATION_PATH, NOTES_PATH, and VITALS_PATH. They all expect to have strings of the path to the folds you are going to use. By default file paths should be documents/medicationlist.json, documents/notes/, and documents/vitals.json respectively. 
-The default for the mariadb is:
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_USER=myhealth_user 
-DB_PASSWORD=NetworkHealth2026
-DB_NAME=myhealth
+If you are running Arch or compatible version:
+```
+git clone www.github.com/marlicvonbarien/MedicalRecord
+cd MedicalRecord
+chmod +x install.sh
+./install.sh
+```
 
