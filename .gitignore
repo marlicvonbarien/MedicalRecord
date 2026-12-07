@@ -1,6 +1,9 @@
 # Environment variables
 config.py
+.env
 
 # Build outputs
 documents/
-__pycache__
+__pycache__/
+src/
+logs/

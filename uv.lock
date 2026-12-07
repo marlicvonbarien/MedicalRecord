@@ -1,0 +1,70 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+
+[[package]]
+name = "dotenv"
+version = "0.9.9"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "python-dotenv" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b2/b7/545d2c10c1fc15e48653c91efde329a790f2eecfbbf2bd16003b5db2bab0/dotenv-0.9.9-py2.py3-none-any.whl", hash = "sha256:29cf74a087b31dafdb5a446b6d7e11cbce8ed2741540e2339c69fbef92c94ce9", size = 1892, upload-time = "2025-02-19T22:15:01.647Z" },
+]
+
+[[package]]
+name = "mariadb"
+version = "1.1.15"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "packaging" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c1/83/1a624918318fb4b0b71c7c6a5fec666dc80b82a138061c31b4b572c9a910/mariadb-1.1.15.tar.gz", hash = "sha256:91753a40e1614357b8118beed30b818e7d10c3078a2f47d5a77d80e40f4342d0", size = 137151, upload-time = "2026-11-09T13:27:09.834Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4e/6c/d090003bb4a2143b7491bfbce4e3bd64f327bd8cee34f087d3267fc84e5a/mariadb-1.1.15-cp311-cp311-win32.whl", hash = "sha256:ac79c9a3777c57b6ebf6c2e7257cc2771f76fe7f43bd2657ddbc6a33105d6396", size = 196841, upload-time = "2026-11-09T13:26:57.418Z" },
+    { url = "https://files.pythonhosted.org/packages/61/fb/2159101dd85fc15cf7c57a6473bb7ae0076a9f2eb9071e12898d3e0d445a/mariadb-1.1.15-cp311-cp311-win_amd64.whl", hash = "sha256:e4947eb9151dd409ccc69b43600a5741190b871860f36f6005d524274cfed8f1", size = 215598, upload-time = "2026-11-09T13:26:58.882Z" },
+    { url = "https://files.pythonhosted.org/packages/93/5b/94b5a6e1c4fd1c1b3eb84b7e1d5a98fc837cd94b2ee51a6de8fcb8940576/mariadb-1.1.15-cp312-cp312-win32.whl", hash = "sha256:cfd1db2f1a89115fbf351ec8fa739c4b638de0b7a048d01670bdcb22ea22c063", size = 197201, upload-time = "2026-11-09T13:27:00.098Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/85/5da286ed1258e2dae3bf4e7a86336a62a5ff50e18c65c2dca2fc8cdb4adb/mariadb-1.1.15-cp312-cp312-win_amd64.whl", hash = "sha256:40ad6ff62adabfc91eed9a03498780fa9424127b4c48ae1f880ccddf44deeffc", size = 215900, upload-time = "2026-11-09T13:27:01.225Z" },
+    { url = "https://files.pythonhosted.org/packages/72/b6/cba3f544f6d47fcd0f256feebfdb12e46a81a04fe94faf09a4a659fdd251/mariadb-1.1.15-cp313-cp313-win32.whl", hash = "sha256:789d20106333ef5692bec0e0fb0ded367260c1ef892251ba71d583d227d6e5e8", size = 197241, upload-time = "2026-11-09T13:27:02.442Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/1b/7305f687fbe27b6808ea10d287897d37da0b97efb40a5f7741fd1f4277bc/mariadb-1.1.15-cp313-cp313-win_amd64.whl", hash = "sha256:aa50a2fa01862ecdc74ce925ca29b832783fd17706850cc558abc4d102df879a", size = 215907, upload-time = "2026-11-09T13:27:03.767Z" },
+    { url = "https://files.pythonhosted.org/packages/ff/7b/320a8020622aebcc73a6a535606fd4bf1560c78da4cfb858820fa7e7a0bd/mariadb-1.1.15-cp314-cp314-win32.whl", hash = "sha256:9153bcf5ac281d6f1431bb4ad73d508c1a20dfabca09e8797f2ae7bf9e428469", size = 202580, upload-time = "2026-11-09T13:27:05.07Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/47/a66fa2bcf0f62749d65933343d528fb3f34f2f4b1d2f392e086c628aba56/mariadb-1.1.15-cp314-cp314-win_amd64.whl", hash = "sha256:d7ec579936bd5acb43d1d5b72f483efa922c628c04f4fe366b7120dc868798d3", size = 220822, upload-time = "2026-11-09T13:27:06.421Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/92/709f65ee55072ce10eb20f7ac21c17c81e59b461e3710f25bb8240675bff/mariadb-1.1.15-cp315-cp315-win32.whl", hash = "sha256:93f47cfb14052df965ec4c801cc335373fe77916677155021e0fde0a44e4d259", size = 202662, upload-time = "2026-11-09T13:27:07.567Z" },
+    { url = "https://files.pythonhosted.org/packages/97/1d/ebdb60bab81f1ac0c929c31a64c85577c831c0d558f8b15ef144e2a7e328/mariadb-1.1.15-cp315-cp315-win_amd64.whl", hash = "sha256:0a524fd4bae866f2cf445394af7afa6e72afaa7969294115b2b672a9bb904317", size = 220867, upload-time = "2026-11-09T13:27:08.68Z" },
+]
+
+[[package]]
+name = "myhealth"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "dotenv" },
+    { name = "mariadb" },
+    { name = "python-dotenv" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "dotenv", specifier = ">=0.9.9" },
+    { name = "mariadb", specifier = ">=1.1.15" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
+]
+
+[[package]]
+name = "packaging"
+version = "26.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz", hash = "sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a", size = 355877, upload-time = "2026-11-23T21:44:11.152Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl", hash = "sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2", size = 140049, upload-time = "2026-11-23T21:44:09.531Z" },
+]
+
+[[package]]
+name = "python-dotenv"
+version = "1.2.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz", hash = "sha256:f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0", size = 60824, upload-time = "2026-10-01T05:36:10Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/d1/38f3a3405989a89ac18390803e70c6ad7c7760da4f9b83cbeca0c44a0c72/python_dotenv-1.2.4-py3-none-any.whl", hash = "sha256:42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc", size = 23266, upload-time = "2026-10-01T05:36:08.633Z" },
+]

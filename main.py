@@ -1,14 +1,20 @@
 from createNote import createNote
 from curses import wrapper
 from curses.textpad import Textbox, rectangle
+from dotenv import load_dotenv
 from medications import getMedications
-from recallNote import recallNote
 from recallMedications import recallMedications
+from recallNote import recallNote
 from recallVitals import recallVitals
 from saveMedications import saveMedications
 from saveVitals import saveVitals
+from datetime import datetime
 
 import curses
+import mariadb
+import os
+
+load_dotenv()
 
 def getVitals():
     vitals = {}
@@ -21,7 +27,6 @@ def getVitals():
     if vitals["Temp"] == 'q':
         win.erase()
         win.refresh()
-        return 0
     win.addstr(2,1, "Bp: ")
     vitals["sys"] = win.getstr(2, 9, 5).decode('utf-8')
     if vitals["sys"] == 'q':
@@ -72,13 +77,40 @@ def welcome(stdscr):
     stdscr.move(int((curses.LINES / 2) + 4), int((curses.COLS / 2) - 4))
     stdscr.addstr("Q - Quit")
     stdscr.refresh()
+    curses.noecho()
 
 def main(stdscr):
     stdscr.clear()
     vitals = {}
 
+    try:
+       
+        date_time = datetime.now()
+        date = date_time.strftime("%Y-%m-%d %H:%M:%S")
+        conn = mariadb.connect(
+                host=os.getenv("DB_HOST"),
+                port=int(os.getenv("DB_PORT", 3306)),
+                user=os.getenv("DB_USER"),
+                password=os.getenv("DB_PASSWORD"),
+                database=os.getenv("DB_NAME")
+                )
+        with open("logs/Systemlog.txt","a",encoding="utf-8") as file:
+            file.write(f"{date}: Connected to MariaDB successfully!\n")
+        #The following is an example of how to do a SQL 
+        #query for mariadb
+        cursor = conn.cursor()
+        cursor.execute("SELECT VERSION()")
+        print("Mariadb Version: ", cursor.fetchone()[0])
+    except mariadb.Error as e:
+        file.write(f"Error connecting to MariaDB: {e}\n")
+    finally:
+        if 'conn' in locals() and conn:
+            conn.close()
+
     while True:
         welcome(stdscr)
+        curses.noecho()
+        curses.curs_set(0)
         choice = stdscr.getkey()
         if choice == 'q':
             break
@@ -176,9 +208,24 @@ def main(stdscr):
             stdscr.refresh()
             pad = curses.newpad(1000,80)
             pad.refresh(0,0,0,0,int(curses.LINES-3),int(curses.COLS-3))
-            notes = recallNote("Hailey")
+            curses.echo()
+            pad.addstr("Who\'s File are you Looking for: ")
+            patient = pad.getstr().decode('utf-8')
+            if not patient:
+                pad.addstr(f"No such record as {patient}")
+                pad.refresh(0,0,0,0,int(curses.LINES-3),int(curses.COLS-3))
+                pad.getch()
+                curses.noecho()
+                continue
+            notes = dict(sorted(recallNote(patient).items(),reverse=True))
+            if not notes:
+                pad.addstr(f"No such record as {patient}")
+                pad.refresh(0,0,0,0,int(curses.LINES-3),int(curses.COLS-3))
+                pad.getch()
+                curses.noecho()
+                continue
             keys_list = list(notes.keys())
-            pad.addstr(f"Patient: {notes[keys_list[0]]['Patient']}\n") 
+            pad.addstr(0,0,f"Patient: {notes[keys_list[0]]['Patient']}\n") 
             count = 0
             for date in keys_list:
                 pad.addstr(f"Date: {date}\n")
@@ -187,5 +234,6 @@ def main(stdscr):
                 count += 1
             pad.addstr(f"Press any key to return to main menu")
             pad.refresh(0,0,0,0,int(curses.LINES-3),int(curses.COLS-3))
+            curses.noecho()
             stdscr.getch()
 wrapper(main)
