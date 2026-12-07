@@ -1,12 +1,14 @@
 import json
 import os
 
-from config import VITALS_PATH
 from datetime import datetime
+from dotenv import load_dotenv
 
+load_dotenv()
 def saveVitals(vitals: dict) -> None:
     new_vitals = {}
     tmp_vitals = {}
+    VITALS_PATH = os.getenv("VITALS_PATH")
     try:
         if os.path.isdir(VITALS_PATH):
             return f'Error: Cannot write to "{VITALS_PATH}" as it is a directory'

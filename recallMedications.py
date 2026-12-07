@@ -1,9 +1,11 @@
-from config import MEDICATION_PATH 
 from datetime import datetime 
+from dotenv import load_dotenv
 import json
 import os
 
+load_dotenv()
 def recallMedications() -> dict:
+    MEDICATION_PATH = os.getenv("MEDICATION_PATH")
     new_medication = {}
     tmp_medication = {}
     if os.path.isdir(MEDICATION_PATH): 

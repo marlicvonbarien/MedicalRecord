@@ -1,9 +1,11 @@
-from config import NOTES_PATH 
 from datetime import datetime 
+from dotenv import load_dotenv
 import json
 import os
 
+load_dotenv()
 def recallNote(patient) -> dict:
+    NOTES_PATH = os.getenv("NOTES_PATH")
     new_note = {}
     tmp_note = {}
     full_path = f"{NOTES_PATH}/{patient}.json" 

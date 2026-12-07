@@ -1,9 +1,11 @@
-from config import VITALS_PATH
 from datetime import datetime
+from dotenv import load_dotenv
 import json
 import os
 
+load_dotenv()
 def recallVitals() -> dict:
+    VITALS_PATH = os.getenv("VITALS_PATH")
     new_vitals = {}
     tmp_vitals = {}
     if os.path.isdir(VITALS_PATH):

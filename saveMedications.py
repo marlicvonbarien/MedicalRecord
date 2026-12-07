@@ -1,11 +1,14 @@
 import os 
 import json 
 from datetime import datetime 
-from config import MEDICATION_PATH
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def saveMedications(medications: dict) -> None:
     new_medication = {}
     tmp_medication = {}
+    MEDICATION_PATH = os.getenv("MEDICATION_PATH")
     try:
         if os.path.isdir(MEDICATION_PATH):
             return f'Error: Cannot write to "{MEDICATION_PATH}" as it is a directory'

@@ -1,12 +1,15 @@
 import json 
 import os 
 
-from config import NOTES_PATH
 from datetime import datetime 
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def saveNotes(notes: dict,author:str) -> str:
     new_note = {}
     tmp_note = {}
+    NOTES_PATH = os.getenv("NOTES_PATH")
     try:
         full_path = f"{NOTES_PATH}/{notes['Patient']}.json"
         if os.path.isdir(full_path):
