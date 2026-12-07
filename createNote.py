@@ -2,6 +2,7 @@ import curses
 import json
 import os
 
+from writeLog import writeLog
 from curses.textpad import Textbox, rectangle
 from datetime import datetime
 from saveNote import saveNotes
@@ -24,4 +25,5 @@ def createNote()-> dict:
     note_dict['Author'] = win.getstr().decode('utf-8')
     curses.noecho()
     saveNotes(note_dict,note_dict['Author'])
+    writeLog("Note successfully saved")
     return note_dict

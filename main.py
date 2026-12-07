@@ -9,6 +9,7 @@ from recallVitals import recallVitals
 from saveMedications import saveMedications
 from saveVitals import saveVitals
 from datetime import datetime
+from writeLog import writeLog
 
 import curses
 import mariadb
@@ -84,9 +85,6 @@ def main(stdscr):
     vitals = {}
 
     try:
-       
-        date_time = datetime.now()
-        date = date_time.strftime("%Y-%m-%d %H:%M:%S")
         conn = mariadb.connect(
                 host=os.getenv("DB_HOST"),
                 port=int(os.getenv("DB_PORT", 3306)),
@@ -94,15 +92,15 @@ def main(stdscr):
                 password=os.getenv("DB_PASSWORD"),
                 database=os.getenv("DB_NAME")
                 )
-        with open("logs/Systemlog.txt","a",encoding="utf-8") as file:
-            file.write(f"{date}: Connected to MariaDB successfully!\n")
+        writeLog(f"Connected to MariaDB successfully!")
         #The following is an example of how to do a SQL 
         #query for mariadb
         cursor = conn.cursor()
         cursor.execute("SELECT VERSION()")
-        print("Mariadb Version: ", cursor.fetchone()[0])
+        connected = f"Mariadb Version: {cursor.fetchone()[0]}"
+        writeLog(connected)
     except mariadb.Error as e:
-        file.write(f"Error connecting to MariaDB: {e}\n")
+        writeLog(f"Error connecting to MariaDB: {e}\n")
     finally:
         if 'conn' in locals() and conn:
             conn.close()
