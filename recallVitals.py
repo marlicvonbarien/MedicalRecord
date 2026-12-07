@@ -4,8 +4,8 @@ import json
 import os
 
 load_dotenv()
-def recallVitals() -> dict:
-    VITALS_PATH = os.getenv("VITALS_PATH")
+def recallVitals(name) -> dict:
+    VITALS_PATH = os.getenv(f"{VITALS_PATH}{name}/{name}.json")
     new_vitals = {}
     tmp_vitals = {}
     if os.path.isdir(VITALS_PATH):

@@ -9,7 +9,7 @@ load_dotenv()
 def saveMedications(medications: dict) -> None:
     new_medication = {}
     tmp_medication = {}
-    MEDICATION_PATH = os.getenv("MEDICATION_PATH")
+    MEDICATION_PATH = os.getenv(f"{MEDICATION_PATH}{name}/medications.json")
     try:
         if os.path.isdir(MEDICATION_PATH):
             writeLog(f'Error: Cannot write to "{MEDICATION_PATH}" as it is a directory')

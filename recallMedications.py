@@ -5,8 +5,8 @@ import json
 import os
 
 load_dotenv()
-def recallMedications() -> dict:
-    MEDICATION_PATH = os.getenv("MEDICATION_PATH")
+def recallMedications(name) -> dict:
+    MEDICATION_PATH = os.getenv(f"{MEDICATION_PATH}{name}/medications.json")
     new_medication = {}
     tmp_medication = {}
     if os.path.isdir(MEDICATION_PATH): 

@@ -17,7 +17,7 @@ import os
 
 load_dotenv()
 
-def getVitals():
+def getVitals(name: str):
     vitals = {}
     win = curses.newwin(6,45,0,0)
     rectangle(win,0,0,5,43)
@@ -77,8 +77,12 @@ def welcome(stdscr):
     stdscr.addstr("F - Read Notes")
     stdscr.move(int((curses.LINES / 2) + 4), int((curses.COLS / 2) - 4))
     stdscr.addstr("Q - Quit")
+    stdscr.addstr(1,1,"Please Enter a patient name: ")
+    curses.echo()
+    name = stdscr.getstr().decode('utf-8')
     stdscr.refresh()
     curses.noecho()
+    return name
 
 def main(stdscr):
     stdscr.clear()
@@ -106,14 +110,16 @@ def main(stdscr):
             conn.close()
 
     while True:
-        welcome(stdscr)
+        name = welcome(stdscr)
         curses.noecho()
         curses.curs_set(0)
+        if not name:
+            stdscr.addstr("No really, I need to know who to look up.")
         choice = stdscr.getkey()
         if choice == 'q':
             break
         if choice == 'v':
-            vitals = getVitals()
+            vitals = getVitals(name)
             stdscr.clear()
             stdscr.move(int((curses.LINES / 2)), int((curses.COLS / 2) - 8))
             stdscr.addstr("S - Save Vitals")
@@ -122,13 +128,13 @@ def main(stdscr):
             stdscr.refresh()
             choice = stdscr.getkey()
             if choice == 's':
-                saveVitals(vitals)
+                saveVitals(vitals,name)
             else:
                 stdscr.clear()
         if choice == 'm':
             medications = {}
             while True:
-                medications.update(getMedications(medications))
+                medications.update(getMedications(medications,name))
                 stdscr.clear()
                 stdscr.move(0,0)
                 for meds,medication in medications.items():
@@ -146,7 +152,7 @@ def main(stdscr):
                 stdscr.refresh()
                 choice = stdscr.getkey()
                 if choice == 's':
-                    message = saveMedications(medications)
+                    message = saveMedications(medications, name)
                     stdscr.move(0,0)
                     stdscr.addstr(message)
                     stdscr.getkey()
@@ -164,7 +170,7 @@ def main(stdscr):
                 stdscr.addstr(f"\t{notes}: {index}\n")
             stdscr.getkey()
         if choice == 'r':
-            vitals = dict(sorted(recallVitals().items(), reverse=True))
+            vitals = dict(sorted(recallVitals(name).items(), reverse=True))
             stdscr.clear()
             stdscr.move(0,0)
             key_list = list(vitals.keys())
@@ -183,7 +189,7 @@ def main(stdscr):
             stdscr.getkey()
         if choice == 'e':
             pad = curses.newpad(1000,80)
-            medications = dict(sorted(recallMedications().items(), reverse=True))
+            medications = dict(sorted(recallMedications(name).items(), reverse=True))
             key_list = list(medications.keys())
             if len(key_list) > 2:
                 tmp_dict = medications[key_list[0]]

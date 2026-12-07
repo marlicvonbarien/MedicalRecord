@@ -22,3 +22,6 @@ sudo mariadb -e "CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\`;"
 sudo mariadb -e "CREATE USER IF NOT EXISTS '${DB_USER}'@'127.0.0.1' IDENTIFIED BY '${DB_PASSWORD}';" 
 sudo mariadb -e "GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'127.0.0.1';"
 sudo mariadb -e "FLUSH PRIVILEGES;"
+
+mkdir documents
+mkdir logs
