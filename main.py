@@ -23,7 +23,7 @@ else:
 
 env_path = os.path.join(base_path, '.env')
 
-load_dotenv()
+load_dotenv(dotenv_path=env_path)
 
 def getVitals(name: str):
     vitals = {}

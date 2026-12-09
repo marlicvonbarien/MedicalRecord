@@ -2,9 +2,15 @@ APP_NAME = myhealth
 ENTRY = main.py
 INSTALL_DIR = $(HOME)/.local/bin
 
-.PHONY: build install uninstall run clean
+.PHONY: setup build install uninstall run clean
 
-build: 
+setup:
+	chmod +x install.sh
+	./install.sh
+.env:
+	@echo "Error: .env not found run 'make setup' first to configure MariaDB and generate .env"
+	@exit 1
+build: .env
 	uv run pyinstaller --onefile --name $(APP_NAME) --add-data ".env:." $(ENTRY)
 	rm -rf build $(APP_NAME).spec
 install: build
@@ -15,7 +21,7 @@ install: build
 uninstall:
 	rm -f $(INSTALL_DIR)/$(APP_NAME)
 	@echo "Removed $(INSTALL_DIR)/$(APP_NAME)"
-run:
+run: .env
 	uv run $(ENTRY)
 clean:
 	rm -rf build dist *.spec
