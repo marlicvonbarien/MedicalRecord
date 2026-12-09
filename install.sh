@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-sudo pacman -S --noconfirm mariadb
+sudo pacman -S --noconfirm mariadb python
 
 sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
 sudo systemctl enable --now mariadb
+sleep 5
 
 cat << 'EOF' > .env
 VITALS_PATH='documents/vitals.json'

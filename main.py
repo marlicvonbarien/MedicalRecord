@@ -11,9 +11,17 @@ from saveVitals import saveVitals
 from datetime import datetime
 from writeLog import writeLog
 
+import sys
 import curses
 import mariadb
 import os
+
+if getattr(sys, 'frozen', False):
+    base_path = sys._MEIPASS
+else:
+    base_path = os.path.dirname(os.path.abspath(__file__))
+
+env_path = os.path.join(base_path, '.env')
 
 load_dotenv()
 
@@ -58,7 +66,7 @@ def getVitals(name: str):
     del win
     return vitals
 
-def welcome(stdscr):
+def welcome(stdscr, name =""):
     stdscr.clear()
     rectangle(stdscr,0,0,curses.LINES-2,curses.COLS-2)
     stdscr.move(int((curses.LINES / 2) - 3), int((curses.COLS / 2) - 3))
@@ -77,9 +85,10 @@ def welcome(stdscr):
     stdscr.addstr("F - Read Notes")
     stdscr.move(int((curses.LINES / 2) + 4), int((curses.COLS / 2) - 4))
     stdscr.addstr("Q - Quit")
-    stdscr.addstr(1,1,"Please Enter a patient name: ")
-    curses.echo()
-    name = stdscr.getstr().decode('utf-8')
+    if not name:
+        stdscr.addstr(1,1,"Please Enter a patient name: ")
+        curses.echo()
+        name = stdscr.getstr().decode('utf-8')
     stdscr.refresh()
     curses.noecho()
     return name
@@ -109,8 +118,13 @@ def main(stdscr):
         if 'conn' in locals() and conn:
             conn.close()
 
+    first_greeting = True
     while True:
-        name = welcome(stdscr)
+        if first_greeting:
+            name = welcome(stdscr)
+            first_greeting = False
+        if not first_greeting:
+            name = welcome(stdscr, name)
         curses.noecho()
         curses.curs_set(0)
         if not name:
@@ -152,9 +166,7 @@ def main(stdscr):
                 stdscr.refresh()
                 choice = stdscr.getkey()
                 if choice == 's':
-                    message = saveMedications(medications, name)
-                    stdscr.move(0,0)
-                    stdscr.addstr(message)
+                    saveMedications(medications, name)
                     stdscr.getkey()
                     break
                 elif choice == 'q':
@@ -191,20 +203,34 @@ def main(stdscr):
             pad = curses.newpad(1000,80)
             medications = dict(sorted(recallMedications(name).items(), reverse=True))
             key_list = list(medications.keys())
-            if len(key_list) > 2:
+            if len(key_list) >= 2:
                 tmp_dict = medications[key_list[0]]
                 tmp2_dict = medications[key_list[1]]
+                stdscr.clear()
+                stdscr.move(0,0)
+                stdscr.addstr(f"Date: {key_list[0]}\n")
+                for date,medication in tmp_dict.items():
+                    tmp_date = f"\tMedication: {date}:\n"
+                    stdscr.addstr(tmp_date)
+                    for key, value in medication.items():
+                        tmp_string = f"\t\t{key}: {value}\n"
+                        stdscr.addstr(tmp_string) 
+                stdscr.addstr(f"Date: {key_list[1]}\n")
+                for date,medication in tmp2_dict.items():
+                    tmp_date = f"\tMedication: {date}:\n"
+                    stdscr.addstr(tmp_date)
+                    for key, value in medication.items():
+                        tmp_string = f"\t\t{key}: {value}\n"
+                        stdscr.addstr(tmp_string) 
             else:
-                tmp_dict = medications
-            stdscr.clear()
-            stdscr.move(0,0)
-            stdscr.addstr(f"Date: {key_list[0]}\n")
-            for date,medication in tmp_dict.items():
-                tmp_date = f"\tMedication: {date}:\n"
-                stdscr.addstr(tmp_date)
-                for key, value in medication.items():
-                    tmp_string = f"\t\t{key}: {value}\n"
-                    stdscr.addstr(tmp_string) 
+                stdscr.clear()
+                stdscr.addstr(f"Date: {key_list[0]}\n")
+                for date, medication in medications[key_list[0]].items():
+                    tmp_date = f"\tMedicatoin: {date}\n"
+                    stdscr.addstr(tmp_date)
+                    for key,value in medication.items():
+                        tmp_string = f"\t\t{key}: {value}\n" 
+                        stdscr.addstr(tmp_string)
             stdscr.refresh
             stdscr.getkey()
         if choice =='f':
@@ -213,17 +239,9 @@ def main(stdscr):
             pad = curses.newpad(1000,80)
             pad.refresh(0,0,0,0,int(curses.LINES-3),int(curses.COLS-3))
             curses.echo()
-            pad.addstr("Who\'s File are you Looking for: ")
-            patient = pad.getstr().decode('utf-8')
-            if not patient:
-                pad.addstr(f"No such record as {patient}")
-                pad.refresh(0,0,0,0,int(curses.LINES-3),int(curses.COLS-3))
-                pad.getch()
-                curses.noecho()
-                continue
-            notes = dict(sorted(recallNote(patient).items(),reverse=True))
+            notes = dict(sorted(recallNote(name).items(),reverse=True))
             if not notes:
-                pad.addstr(f"No such record as {patient}")
+                pad.addstr(f"No such record as {name}")
                 pad.refresh(0,0,0,0,int(curses.LINES-3),int(curses.COLS-3))
                 pad.getch()
                 curses.noecho()

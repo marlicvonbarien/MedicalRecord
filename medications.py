@@ -12,9 +12,12 @@ from curses.textpad import Textbox, rectangle
 def medications(screen):  
     pass
 
-def getMedications(medications: dict | None):
-    medications = {}
+def getMedications(medications: dict | None,name):
+    if not medications:
+        medications = {}
+    medications.update(medications)
     tmp_dict = {}
+    tmp_dict2 = {}
     tmp_name = ""
     win = curses.newwin(curses.LINES,curses.COLS,0,0)
     rectangle(win,0,0,int(curses.LINES-3),int(curses.COLS - 3))
@@ -27,33 +30,38 @@ def getMedications(medications: dict | None):
         win.refresh()
         return 0
     win.addstr(2,1, "Dosage: ")
-    tmp_dict["dosage"] = win.getstr(2, 20, 50).decode('utf-8')
-    if tmp_dict["dosage"] == 'q':
+    tmp_dict["Dosage"] = win.getstr(2, 20, 50).decode('utf-8')
+    if tmp_dict["Dosage"] == 'q':
         win.erase()
         win.refresh()
         return 0
     win.addstr(3,1, "Frequency: ")
-    tmp_dict["frequency"] = win.getstr(3,20,50).decode('utf-8')
-    if tmp_dict["frequency"] == 'q':
+    tmp_dict["Frequency"] = win.getstr(3,20,50).decode('utf-8')
+    if tmp_dict["Frequency"] == 'q':
         win.erase()
         win.refresh()
         return 0
     win.addstr(4,1, "Route: ")
-    tmp_dict["route"] = win.getstr(4,20,50).decode('utf-8')
-    if tmp_dict["route"] == 'q':
+    tmp_dict["Route"] = win.getstr(4,20,50).decode('utf-8')
+    if tmp_dict["Route"] == 'q':
         win.erase()
         win.refresh()
         return 0
     win.addstr(5,1, "Location: ")
-    tmp_dict["location"] = win.getstr(5,20,50).decode('utf-8')
-    if tmp_dict["location"] == 'q':
+    tmp_dict["Location"] = win.getstr(5,20,50).decode('utf-8')
+    if tmp_dict["Location"] == 'q':
+        win.erase()
+        win.refresh()
+        return 0
+    win.addstr(6,1, "Reason: ")
+    tmp_dict["Reason"] = win.getstr(6,20,50).decode('utf-8')
+    if tmp_dict["Reason"] == 'q':
         win.erase()
         win.refresh()
         return 0
     curses.noecho()
     win.erase()
     win.refresh()
-    medications[tmp_name] = tmp_dict
+    tmp_dict2[tmp_name] = tmp_dict
+    medications.update(tmp_dict2)
     return medications
-
-
