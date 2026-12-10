@@ -9,7 +9,7 @@ load_dotenv()
 def saveMedications(medications: dict,name) -> None:
     new_medication = {}
     tmp_medication = {}
-    MEDICATION_PATH = os.getenv('MEDICATION_PATH') 
+    MEDICATION_PATH = os.getenv("MEDICATION_PATH") 
     full_path = f"{MEDICATION_PATH}/{name}/medications.json"
     try:
         if os.path.isdir(full_path):

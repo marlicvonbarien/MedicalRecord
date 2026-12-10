@@ -12,7 +12,7 @@ def saveNotes(notes: dict,author:str) -> str:
     tmp_note = {}
     NOTES_PATH = os.getenv("NOTES_PATH")
     try:
-        full_path = f"{NOTES_PATH}{notes['Patient']}/notes.json"
+        full_path = f"{NOTES_PATH}/{notes['Patient']}/notes.json"
         if os.path.isdir(full_path):
             writeLog(f'Error: Cannot write to "{full_path}" as it is a directory')
             return

@@ -197,65 +197,80 @@ def main(stdscr):
                 for key, value in vital.items():
                     tmp_string = f"\t{key}: {value}\n"
                     stdscr.addstr(tmp_string)
-            stdscr.refresh
+            stdscr.refresh()
             stdscr.getkey()
         if choice == 'e':
-            pad = curses.newpad(1000,80)
+            win = curses.newwin(curses.LINES,curses.COLS,0,0)
+            rectangle(win,0,0,int(curses.LINES-3),int(curses.COLS-3))
+            win.addstr(0,0,"Medication List:")
+            win.refresh()
             medications = dict(sorted(recallMedications(name).items(), reverse=True))
             key_list = list(medications.keys())
             if len(key_list) >= 2:
                 tmp_dict = medications[key_list[0]]
                 tmp2_dict = medications[key_list[1]]
                 stdscr.clear()
-                stdscr.move(0,0)
-                stdscr.addstr(f"Date: {key_list[0]}\n")
+                win = curses.newwin(int(curses.LINES),int(curses.COLS),0,0)
+                rectangle(win,0,0,int(curses.LINES-3),int(curses.COLS-3))
+                win.addstr(0,int(curses.COLS/2)-6,"Medications:")
+#                win.addstr(f"Date: {key_list[0]}\n")
+                win2 = curses.newwin(int(curses.LINES-9),int(curses.COLS-9),1,1)
+                win2.addstr(0,0,f"Date: {key_list[0]}\n")
+                win.refresh()
                 for date,medication in tmp_dict.items():
-                    tmp_date = f"\tMedication: {date}:\n"
-                    stdscr.addstr(tmp_date)
+                    tmp_date = f"\tMedication:\n\t\t {date}:\n"
+                    win2.addstr(tmp_date)
                     for key, value in medication.items():
-                        tmp_string = f"\t\t{key}: {value}\n"
-                        stdscr.addstr(tmp_string) 
-                stdscr.addstr(f"Date: {key_list[1]}\n")
+                        tmp_string = f"\t\t\t{key}: {value}\n"
+                        win2.addstr(tmp_string) 
+                win2.refresh()
+                win2.addstr(f"Date: {key_list[1]}\n")
                 for date,medication in tmp2_dict.items():
-                    tmp_date = f"\tMedication: {date}:\n"
-                    stdscr.addstr(tmp_date)
+                    tmp_date = f"\tMedication:\n\t\t {date}:\n"
+                    win2.addstr(tmp_date)
                     for key, value in medication.items():
-                        tmp_string = f"\t\t{key}: {value}\n"
-                        stdscr.addstr(tmp_string) 
+                        tmp_string = f"\t\t\t{key}: {value}\n"
+                        win2.addstr(tmp_string) 
+                win2.refresh()
             else:
                 stdscr.clear()
-                stdscr.addstr(f"Date: {key_list[0]}\n")
+                win = curses.newwin(int(curses.LINES),int(curses.COLS),0,0)
+                rectangle(win,0,0,int(curses.LINES-3),int(curses.COLS-3))
+                win.addstr(1,1,f"Date: {key_list[0]}\n")
                 for date, medication in medications[key_list[0]].items():
-                    tmp_date = f"\tMedicatoin: {date}\n"
-                    stdscr.addstr(tmp_date)
+                    tmp_date = f"\tMedicatoin:\n\t\t {date}\n"
+                    win.addstr(tmp_date)
                     for key,value in medication.items():
-                        tmp_string = f"\t\t{key}: {value}\n" 
-                        stdscr.addstr(tmp_string)
-            stdscr.refresh
-            stdscr.getkey()
+                        tmp_string = f"\t\t\t{key}: {value}\n" 
+                        win.addstr(tmp_string)
+            win.refresh()
+            win.getkey()
         if choice =='f':
             stdscr.clear()
             stdscr.refresh()
-            pad = curses.newpad(1000,80)
-            pad.refresh(0,0,0,0,int(curses.LINES-3),int(curses.COLS-3))
+            rectangle(stdscr,0,0,int(curses.LINES-2),int(curses.COLS-1))
+            stdscr.addstr(0,int(curses.COLS/2)-5,f"Notes: {name}")
+            stdscr.refresh()
+            pad = curses.newpad(int(curses.LINES-2),int(curses.COLS-2))
+            pad.refresh(1,1,1,1,int(curses.LINES-2),int(curses.COLS-2))
             curses.echo()
             notes = dict(sorted(recallNote(name).items(),reverse=True))
             if not notes:
                 pad.addstr(f"No such record as {name}")
-                pad.refresh(0,0,0,0,int(curses.LINES-3),int(curses.COLS-3))
+                pad.refresh(1,1,1,1,int(curses.LINES-3),int(curses.COLS-3))
                 pad.getch()
                 curses.noecho()
                 continue
             keys_list = list(notes.keys())
-            pad.addstr(0,0,f"Patient: {notes[keys_list[0]]['Patient']}\n") 
+            pad.addstr(1,1,f"Patient: {notes[keys_list[0]]['Patient']}\n") 
             count = 0
             for date in keys_list:
-                pad.addstr(f"Date: {date}\n")
-                pad.addstr(f"\tNote: {notes[keys_list[count]]['Note']}\n")
-                pad.addstr(f"\t\tAuthor: {notes[keys_list[count]]['Author']}\n")
+                pad.addstr(f"\tDate: {date}\n")
+                pad.addstr(f"\t\tNote: {notes[keys_list[count]]['Note']}\n")
+                pad.addstr(f"\t\t\tAuthor: {notes[keys_list[count]]['Author']}\n")
                 count += 1
-            pad.addstr(f"Press any key to return to main menu")
-            pad.refresh(0,0,0,0,int(curses.LINES-3),int(curses.COLS-3))
+            pad.addstr(f"\t\tPress any key to return to main menu")
+            pad.refresh(0,0,1,1,int(curses.LINES-3),int(curses.COLS-3))
             curses.noecho()
             stdscr.getch()
 wrapper(main)
